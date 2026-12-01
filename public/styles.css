@@ -1,6 +1,14 @@
+@font-face {
+  font-family: Commissioner;
+  src: url("./fonts/commissioner.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
-  font-family: Inter, "Segoe UI", sans-serif;
+  font-family: Commissioner, "Segoe UI", sans-serif;
   color: #172033;
   background: #f3f5f9;
   font-synthesis: none;
@@ -235,6 +243,7 @@ select:focus-visible {
   color: var(--lesson-color);
   font-size: 0.78rem;
   font-weight: 800;
+  font-variant-numeric: tabular-nums;
 }
 
 .lesson-card h3 {

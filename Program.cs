@@ -11,7 +11,7 @@ var builder = WebApplication.CreateBuilder(new WebApplicationOptions
 if (string.IsNullOrEmpty(builder.Configuration["urls"]))
 {
     var port = int.TryParse(Environment.GetEnvironmentVariable("PORT"), out var value)
-        && value is > 0 and <= 65535 ? value : 3000;
+        && value is > 0 and <= 65535 ? value : 3400;
     builder.WebHost.UseUrls($"http://localhost:{port}");
 }
 
@@ -130,9 +130,7 @@ static async Task<JsonElement> ReadBody(HttpContext context)
     if (context.Request.ContentLength == 0 || !context.Request.HasJsonContentType())
         return default;
 
-    // Read at most one byte beyond the limit, including for chunked requests.
-    // Setting Kestrel's own limit to 32 KiB can abort its response while draining
-    // an unread oversized request, so the application enforces the JSON limit.
+
     using var body = new MemoryStream();
     var buffer = new byte[4096];
     while (true)
@@ -151,7 +149,7 @@ static async Task<JsonElement> ReadBody(HttpContext context)
 
 static BadHttpRequestException TooLarge(HttpContext context)
 {
-    // An unread HTTP/1.1 request body must not be reused for another request.
+
     if (context.Request.Protocol == "HTTP/1.1") context.Response.Headers.Connection = "close";
     return new BadHttpRequestException("Request body too large", StatusCodes.Status413PayloadTooLarge);
 }
